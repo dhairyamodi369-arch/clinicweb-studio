@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClinicLead Vault — Verified Bengaluru Dental Clinic Audit Leads</title>
+  <meta name="description" content="Manually verified, live-audited Bengaluru dental clinic prospect datasets for dental marketing, SEO, and web agencies. Real emails, real bugs, and NDC compliance flags.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f3d37'/><path d='M9 21l4.5-5 3.5 3 6-7' fill='none' stroke='%23e2c28b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8f7f3;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f2;
+      --ink: #13201e;
+      --ink-muted: #51605d;
+      --border: #dfe4e1;
+      --border-strong: #c5cec9;
+      --brand: #0f3d37;
+      --brand-hover: #0a2a26;
+      --accent: #b88b4a;
+      --accent-soft: #f7efe0;
+      --danger: #9f2d2d;
+      --danger-soft: #faeaea;
+      --ok: #1b6b4d;
+      --ok-soft: #e6f4ee;
+      --radius: 1rem;
+      --radius-sm: 0.65rem;
+      --shadow-sm: 0 2px 10px rgb(19 32 30 / 0.045);
+      --shadow-md: 0 14px 36px rgb(19 32 30 / 0.08);
+      --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --max-w: 76rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-family: var(--sans); line-height: 1.55; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; min-block-size: 100dvh; overflow-x: clip; }
+    button { font: inherit; cursor: pointer; }
+    a { color: var(--brand); }
+    :focus-visible { outline: 2.5px solid var(--brand); outline-offset: 2px; }
+    .container { inline-size: min(100% - 2rem, var(--max-w)); margin-inline: auto; }
+
+    .site-header {
+      position: sticky; inset-block-start: 0; z-index: 30;
+      background: rgba(248, 247, 243, 0.92); backdrop-filter: blur(12px);
+      border-block-end: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      block-size: 4.1rem;
+    }
+    .logo { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; white-space: nowrap; }
+    .logo-mark {
+      inline-size: 2rem; block-size: 2rem; border-radius: 0.55rem; background: var(--brand); color: #e9cf9c;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .nav-badge { font-size: 0.72rem; font-weight: 700; color: var(--brand); background: var(--surface-alt); border: 1px solid var(--border); padding: 0.25rem 0.65rem; border-radius: 999px; white-space: nowrap; }
+
+    .hero { padding-block: clamp(2.25rem, 5vw, 3.75rem) clamp(1.75rem, 4vw, 2.75rem); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.28rem 0.75rem; border-radius: 999px;
+      background: var(--accent-soft); color: #6e4e1c;
+      font-size: 0.73rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-block-end: 1rem;
+    }
+    h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); line-height: 1.09; letter-spacing: -0.025em; margin: 0; max-inline-size: 18ch; }
+    .lead { font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.1rem); color: var(--ink-muted); max-inline-size: 58ch; margin-block: 1rem 1.5rem; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-block-end: 2rem; }
+    @media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.2rem; box-shadow: var(--shadow-sm); }
+    .kpi-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+    .kpi-val { font-family: var(--serif); font-size: 1.8rem; font-weight: 600; line-height: 1.1; margin-block: 0.25rem; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.76rem; color: var(--ink-muted); }
+
+    .why-bar {
+      display: grid; grid-template-columns: 1fr; gap: 0.85rem;
+      background: var(--brand); color: #f3f7f5; border-radius: var(--radius); padding: 1.25rem 1.4rem;
+      margin-block-end: 2rem;
+    }
+    @media (min-width: 760px) { .why-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
+    .why-bar strong { display: block; font-size: 0.88rem; color: #f0d7a5; margin-block-end: 0.2rem; }
+    .why-bar span { display: block; font-size: 0.82rem; color: #d5e2df; line-height: 1.45; }
+
+    .controls { display: flex; flex-direction: column; gap: 0.85rem; margin-block-end: 1.25rem; }
+    @media (min-width: 760px) { .controls { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .pill {
+      padding: 0.42rem 0.9rem; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-muted);
+      font-size: 0.8rem; font-weight: 600; transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--brand); color: var(--brand); }
+    .pill.is-active { background: var(--brand); border-color: var(--brand); color: #ffffff; }
+    .count-note { font-size: 0.82rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+    .vault-list { display: grid; gap: 1rem; margin-block-end: 2.5rem; }
+    .lead-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm); display: grid; gap: 0.85rem;
+      min-inline-size: 0;
+    }
+    .lead-card.is-free { border-color: #9dc5b3; background: linear-gradient(180deg, #ffffff 0%, #fbfdfc 100%); }
+    .lead-top { display: flex; flex-direction: column; gap: 0.65rem; }
+    @media (min-width: 720px) { .lead-top { flex-direction: row; align-items: flex-start; justify-content: space-between; } }
+    .lead-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .lead-name { font-family: var(--serif); font-size: 1.28rem; font-weight: 600; margin: 0; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      padding: 0.18rem 0.6rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .badge-free { background: var(--ok-soft); color: var(--ok); }
+    .badge-locked { background: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--border); }
+    .badge-ndc { background: var(--danger-soft); color: var(--danger); }
+    .lead-meta { font-size: 0.82rem; color: var(--ink-muted); margin-block-start: 0.2rem; overflow-wrap: anywhere; }
+
+    .contact-strip {
+      display: flex; flex-wrap: wrap; gap: 0.65rem 1.25rem;
+      padding: 0.7rem 0.9rem; border-radius: var(--radius-sm);
+      background: var(--surface-alt); font-size: 0.82rem; align-items: center;
+    }
+    .contact-strip code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--ink); word-break: break-all; }
+    .masked { filter: blur(4px); user-select: none; opacity: 0.65; }
+
+    .flaw-list { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.35rem; font-size: 0.88rem; color: var(--ink); }
+    .pitch-box {
+      padding: 0.75rem 0.95rem; border-radius: var(--radius-sm);
+      background: #faf9f5; border: 1px dashed var(--border-strong);
+      font-size: 0.82rem; color: var(--ink-muted);
+    }
+    .pitch-box strong { color: var(--ink); }
+
+    .card-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      min-block-size: 40px; padding-inline: 1.05rem; border-radius: 999px;
+      border: 1.5px solid transparent; font-size: 0.82rem; font-weight: 600; text-decoration: none;
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--brand); color: #ffffff; }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--surface-alt); }
+
+    .cta-panel {
+      background: var(--surface); border: 1.5px solid var(--brand); border-radius: 1.25rem;
+      padding: clamp(1.5rem, 3.5vw, 2.25rem); margin-block-end: 3rem;
+      display: flex; flex-direction: column; gap: 1rem; box-shadow: var(--shadow-md);
+    }
+    @media (min-width: 720px) { .cta-panel { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .cta-panel h2 { font-family: var(--serif); font-size: clamp(1.4rem, 1.1rem + 1vw, 1.95rem); font-weight: 500; margin: 0 0 0.35rem; }
+    .cta-panel p { margin: 0; color: var(--ink-muted); font-size: 0.92rem; max-inline-size: 48ch; }
+
+    .site-footer { border-block-start: 1px solid var(--border); padding-block: 1.75rem; font-size: 0.82rem; color: var(--ink-muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+    .toast { position: fixed; inset-block-end: 1.25rem; inset-inline-start: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; z-index: 50; }
+    .toast[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+        </span>
+        <span>ClinicLead Vault</span>
+      </a>
+      <span class="nav-badge">Bengaluru · Verified Dec 2026</span>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="eyebrow">Live-Verified B2B Sample · For Dental Agencies</div>
+      <h1>10 Audited Bengaluru Dental Clinics With Real Conversion &amp; NDC Leaks</h1>
+      <p class="lead">
+        Zero scraped junk, zero chains (no Clove / Apollo / Sabka), and zero hallucinated AI emails. Every website below was opened and manually checked in December 2026 for live bugs, outdated pages, missing booking flows, and National Dental Commission (NDC) superlative-claim risks.
+      </p>
+
+      <div class="kpi-grid" aria-label="Dataset summary">
+        <div class="kpi">
+          <div class="kpi-label">Verified Clinics</div>
+          <div class="kpi-val">10</div>
+          <div class="kpi-sub">3 unlocked · 7 previewed</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Submarkets</div>
+          <div class="kpi-val">5</div>
+          <div class="kpi-sub">Koramangala, HSR, Whitefield, JP Nagar</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Direct Emails</div>
+          <div class="kpi-val">5</div>
+          <div class="kpi-sub">+ 10 verified phone / WhatsApp</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">NDC / Bug Flags</div>
+          <div class="kpi-val">28</div>
+          <div class="kpi-sub">Concrete flaws ready to pitch</div>
+        </div>
+      </div>
+
+      <div class="why-bar">
+        <div>
+          <strong>Why agencies buy verified audits</strong>
+          <span>Free AI hallucinates emails and cannot open live pages to catch `"in in"`, `"Test Data"`, `"attached t7o"`, or broken widgets.</span>
+        </div>
+        <div>
+          <strong>Verify the first 3 rows free</strong>
+          <span>Click any live URL in the 3 unlocked samples below — every error quoted matches the clinic's live page right now.</span>
+        </div>
+        <div>
+          <strong>Built for high-ticket retainers</strong>
+          <span>Hand your sales team ready-to-send audit hooks instead of generic "we do SEO/websites" cold outreach.</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="pill-row" role="group" aria-label="Filter by locality">
+          <button type="button" class="pill is-active" data-area="All">All Areas (10)</button>
+          <button type="button" class="pill" data-area="Koramangala">Koramangala</button>
+          <button type="button" class="pill" data-area="HSR Layout">HSR Layout</button>
+          <button type="button" class="pill" data-area="Whitefield">Whitefield</button>
+          <button type="button" class="pill" data-area="JP Nagar">JP Nagar</button>
+        </div>
+        <span class="count-note" id="countNote">Showing 10 audited clinics</span>
+      </div>
+
+      <div id="vaultList" class="vault-list"></div>
+
+      <section class="cta-panel">
+        <div>
+          <h2>Need the unlocked CSV + custom batch for your target city?</h2>
+          <p>Reply to the email introducing this sample (or write to <strong>dhairyamodi369@gmail.com</strong>) with your target city &amp; niche—we verify every row by hand before delivery.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:dhairyamodi369@gmail.com?subject=ClinicLead%20Vault%20%E2%80%94%20Request%20Full%20Bengaluru%20CSV%20%26%20Pricing">Request Full Pack →</a>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ClinicLead Vault · Curated by Dhairya Modi · Publicly listed business data only</span>
+      <span>Verified December 2026</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>Copied!</div>
+
+  <script>
+    const RECORDS = [
+      {
+        unlocked: true,
+        name: "DDC Smiles Dental Clinic",
+        area: "HSR Layout & Koramangala",
+        branches: "2 Branches · 2,411+ & 3,504+ Google reviews",
+        url: "https://ddcsmiles.in/best-dentist-in-hsr-layout/",
+        email: "dentaldiagnosticcentre@gmail.com",
+        phone: "+91 90087 09973 / 81055 37633",
+        ndcRisk: true,
+        flaws: [
+          "Live headline typo: 'Best dentist in in HSR Layout' (repeated word 'in in').",
+          "Truncated sentence on landing page: 'Experience world-class dental services with the —book your appointment today!' (missing clinic name).",
+          "Superlative 'Best dentist' phrasing + heavy generic copy creates NDC/trust risk on a 5,900+ review brand."
+        ],
+        hook: "Multi-branch, high-review clinic losing polish on a broken HSR landing headline — prime target for SEO/CRO + NDC-compliant retainer."
+      },
+      {
+        unlocked: true,
+        name: "Cosmetic Dental Clinic",
+        area: "Koramangala",
+        branches: "1 Branch · 5th Block Koramangala (Dr. Shilpa Shetty)",
+        url: "https://cosmeticdentalclinics.in/contact-us.html",
+        email: "drshilpashetty@gmail.com",
+        phone: "+91 94480 61370 / 080-25501550",
+        ndcRisk: true,
+        flaws: [
+          "Literal placeholder text 'Test Data' renders 3 times on the live Contact Us page.",
+          "Literal 'Form Submitting' text stuck visibly at the bottom of the page.",
+          "No clinic hours or 1-tap WhatsApp booking shown on Contact Us; uses superlative 'Best Cosmetic Dental Clinic'."
+        ],
+        hook: "Cosmetic dentistry ticket size (₹50k–₹3L cases) with literal 'Test Data' leaking on Contact Us — immediate icebreaker."
+      },
+      {
+        unlocked: true,
+        name: "The Dental Venue",
+        area: "Koramangala",
+        branches: "1 Branch · 7-Specialist Clinic, 1st Block",
+        url: "https://thedentalvenue.com/koramangala-clinic/",
+        email: "thedentalvenue@gmail.com",
+        phone: "091088 29069 / 098800 21368 / 093434 34393",
+        ndcRisk: false,
+        flaws: [
+          "3 conflicting phone number combinations appear across header, body, and footer on the exact same page.",
+          "Raw helper text leaks onto the page: 'Opens in your application' and 'Open chaty chaty buttons / Hide chaty'.",
+          "Footer copyright still reads 2025."
+        ],
+        hook: "Strong 7-specialist practice leaking caller trust through inconsistent contact numbers — ideal for GBP/NAP + CRO cleanup."
+      },
+      {
+        unlocked: false,
+        name: "Independent Multi-Specialty Clinic #04",
+        area: "JP Nagar",
+        branches: "1 Branch · 2nd Phase JP Nagar (258+ Google reviews)",
+        url: "",
+        email: "hidden@clinic-domain.com",
+        phone: "+91 98XXX XXXXX",
+        ndcRisk: true,
+        flaws: [
+          "Wix site exposes raw image filenames ('IMG_20191018...', 'Screenshot 2024-05-16...', 'realistic-white-golden...').",
+          "Multiple copy typos ('attached t7o', 'is is perfect', 'have did'), ©2024 footer, zero public email listed."
+        ],
+        hook: "Included in unlocked CSV with full URL, doctor name, phone & exact typo checklist."
+      },
+      {
+        unlocked: false,
+        name: "Dental & Face Surgery Clinic #05",
+        area: "JP Nagar",
+        branches: "1 Branch · 8th Phase JP Nagar",
+        url: "",
+        email: "care@******.in",
+        phone: "+91 89XXX XXXXX",
+        ndcRisk: false,
+        flaws: [
+          "Copyright © 2021 (5 years outdated) + raw unstyled dropdown text visible on Contact page.",
+          "High-margin oral/face surgery positioning with dated web UX."
+        ],
+        hook: "Included in unlocked CSV with direct email, phone & live URL."
+      },
+      {
+        unlocked: false,
+        name: "Multi-Doctor Clinic #06",
+        area: "HSR Layout",
+        branches: "1 Branch · Sector 7 HSR Layout (4 named doctors)",
+        url: "",
+        email: "info@******.in",
+        phone: "+91 99XXX XXXXX",
+        ndcRisk: false,
+        flaws: [
+          "Copyright © 2024, redundant duplicated hours rows, no 1-tap WhatsApp booking link on Contact page."
+        ],
+        hook: "Included in unlocked CSV with direct email, doctor roster & live URL."
+      },
+      {
+        unlocked: false,
+        name: "2-Branch Implant & Family Centre #07",
+        area: "Whitefield",
+        branches: "2 Whitefield Branches · MDS Surgeon-led",
+        url: "",
+        email: "WhatsApp / Phone direct",
+        phone: "+91 63XXX XXXXX / 70XXX XXXXX",
+        ndcRisk: true,
+        flaws: [
+          "Wix site exposes raw screenshot filenames ('Screenshot 2026-06-24 at 9.51_edited.png'); combines both branches on 1 page.",
+          "No public email for corporate/insurance enquiries; uses 'Best Dental Clinic' superlative."
+        ],
+        hook: "Included in unlocked CSV — strong multi-location SEO & GBP retainer candidate."
+      },
+      {
+        unlocked: false,
+        name: "Cosmetic Dental Clinic #08",
+        area: "Whitefield",
+        branches: "1 Branch · Whitefield Main Rd (Opp. Sheraton)",
+        url: "",
+        email: "Phone / WhatsApp direct",
+        phone: "+91 98XXX XXXXX",
+        ndcRisk: false,
+        flaws: [
+          "WordPress homepage displays posts stamped December 2010 / updated December 2017.",
+          "Copy says 'write an email' yet shows NO email address and NO booking form."
+        ],
+        hook: "Included in unlocked CSV with doctor name, mobile & landline."
+      },
+      {
+        unlocked: false,
+        name: "5.0-Rated Family Clinic #09",
+        area: "Whitefield",
+        branches: "1 Branch · Thubarahalli, Whitefield (86+ reviews)",
+        url: "",
+        email: "WhatsApp / Phone direct",
+        phone: "+91 86XXX XXXXX",
+        ndcRisk: true,
+        flaws: [
+          "Reviews on homepage are 4–7 years old; WhatsApp widget leaks 'undefined' text; hero slides duplicate 3x."
+        ],
+        hook: "Included in unlocked CSV — easy review-recency & conversion pitch."
+      },
+      {
+        unlocked: false,
+        name: "Legacy Multispeciality Clinic #10",
+        area: "Koramangala",
+        branches: "1 Branch · 5th Block (Est. 1998 — 28 yrs)",
+        url: "",
+        email: "WhatsApp / Phone direct",
+        phone: "+91 98XXX XXXXX",
+        ndcRisk: true,
+        flaws: [
+          "2 placeholder labels ('world', 'hello') visible in hero; zero doctor credentials, reviews, or public email on homepage."
+        ],
+        hook: "Included in unlocked CSV — established 1998 practice ready for reputation modernization."
+      }
+    ];
+
+    const listEl = document.getElementById("vaultList");
+    const countNote = document.getElementById("countNote");
+    const toast = document.getElementById("toast");
+    let activeArea = "All";
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { toast.hidden = true; }, 1900);
+    }
+
+    function render() {
+      const filtered = activeArea === "All"
+        ? RECORDS
+        : RECORDS.filter((r) => r.area.includes(activeArea));
+      countNote.textContent = `Showing ${filtered.length} of ${RECORDS.length} audited clinics`;
+      listEl.innerHTML = "";
+
+      filtered.forEach((rec) => {
+        const card = document.createElement("article");
+        card.className = `lead-card${rec.unlocked ? " is-free" : ""}`;
+
+        const top = document.createElement("div");
+        top.className = "lead-top";
+
+        const left = document.createElement("div");
+        const titleRow = document.createElement("div");
+        titleRow.className = "lead-title-row";
+
+        const h2 = document.createElement("h2");
+        h2.className = "lead-name";
+        h2.textContent = rec.name;
+        titleRow.appendChild(h2);
+
+        const accessBadge = document.createElement("span");
+        accessBadge.className = `badge ${rec.unlocked ? "badge-free" : "badge-locked"}`;
+        accessBadge.textContent = rec.unlocked ? "Free Sample" : "Locked in Pack";
+        titleRow.appendChild(accessBadge);
+
+        if (rec.ndcRisk) {
+          const ndcBadge = document.createElement("span");
+          ndcBadge.className = "badge badge-ndc";
+          ndcBadge.textContent = "NDC Risk";
+          titleRow.appendChild(ndcBadge);
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "lead-meta";
+        meta.textContent = `${rec.area} · ${rec.branches}`;
+        left.appendChild(titleRow);
+        left.appendChild(meta);
+        top.appendChild(left);
+
+        if (rec.unlocked) {
+          const verifyLink = document.createElement("a");
+          verifyLink.href = rec.url;
+          verifyLink.target = "_blank";
+          verifyLink.rel = "noopener noreferrer";
+          verifyLink.className = "btn btn-outline";
+          verifyLink.textContent = "Verify Live Site ↗";
+          top.appendChild(verifyLink);
+        }
+
+        card.appendChild(top);
+
+        const contact = document.createElement("div");
+        contact.className = "contact-strip";
+        const emailLabel = document.createElement("span");
+        emailLabel.innerHTML = `Email: <code class="${rec.unlocked ? "" : "masked"}">${rec.email}</code>`;
+        const phoneLabel = document.createElement("span");
+        phoneLabel.innerHTML = `Tel: <code class="${rec.unlocked ? "" : "masked"}">${rec.phone}</code>`;
+        contact.appendChild(emailLabel);
+        contact.appendChild(phoneLabel);
+        card.appendChild(contact);
+
+        const ul = document.createElement("ul");
+        ul.className = "flaw-list";
+        rec.flaws.forEach((f) => {
+          const li = document.createElement("li");
+          li.textContent = f;
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+
+        const pitch = document.createElement("div");
+        pitch.className = "pitch-box";
+        pitch.innerHTML = `<strong>Sales angle:</strong> `;
+        const spanHook = document.createElement("span");
+        spanHook.textContent = rec.hook;
+        pitch.appendChild(spanHook);
+        card.appendChild(pitch);
+
+        if (rec.unlocked) {
+          const actions = document.createElement("div");
+          actions.className = "card-actions";
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn btn-primary";
+          copyBtn.textContent = "Copy Lead Record";
+          copyBtn.addEventListener("click", async () => {
+            const text = `${rec.name} (${rec.area})\nURL: ${rec.url}\nEmail: ${rec.email}\nPhone: ${rec.phone}\nFlaws:\n- ${rec.flaws.join("\n- ")}`;
+            try { await navigator.clipboard.writeText(text); showToast(`Copied ${rec.name}`); }
+            catch { showToast("Select and copy manually"); }
+          });
+          actions.appendChild(copyBtn);
+          card.appendChild(actions);
+        }
+
+        listEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeArea = btn.dataset.area;
+        document.querySelectorAll(".pill").forEach((p) => p.classList.toggle("is-active", p === btn));
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
