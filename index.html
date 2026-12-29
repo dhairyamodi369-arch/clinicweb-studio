@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClinicWeb Studio — Custom Websites Built for Your Exact Business</title>
+  <meta name="description" content="Research-backed, mobile-first websites tailored to your industry. Clinics get calm booking-first studios; product brands get visual shoppable storefronts.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314171a'/><text x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%23fff' font-family='sans-serif' font-size='13' font-weight='700'>CW</text></svg>">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-tint: #f1f0eb;
+      --ink: #14171a;
+      --ink-muted: #525960;
+      --border: #e3e0d8;
+      --border-strong: #cbc6ba;
+      --brand: #14171a;
+      --brand-hover: #2b3136;
+      --accent: #164e46;
+      --accent-soft: #e8f1ee;
+      --radius: 1rem;
+      --radius-lg: 1.5rem;
+      --shadow-sm: 0 2px 8px rgb(20 23 26 / 0.04);
+      --shadow-md: 0 14px 36px rgb(20 23 26 / 0.08);
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --max-w: 74rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-family: var(--sans); line-height: 1.6; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; min-block-size: 100dvh; }
+    img, svg { display: block; max-inline-size: 100%; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 3px; }
+    .container { inline-size: min(100% - 2rem, var(--max-w)); margin-inline: auto; }
+
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      block-size: 4.25rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-mark {
+      display: grid;
+      place-items: center;
+      inline-size: 2rem;
+      block-size: 2rem;
+      border-radius: 0.55rem;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .desktop-nav { display: none; align-items: center; gap: 1.6rem; }
+    .desktop-nav a.link { font-size: 0.92rem; font-weight: 500; color: var(--ink-muted); text-decoration: none; }
+    .desktop-nav a.link:hover { color: var(--ink); }
+
+    .btn.mobile-cta { display: inline-flex; }
+    @media (min-width: 780px) {
+      .desktop-nav { display: flex; }
+      .btn.mobile-cta { display: none; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-block-size: 46px;
+      padding-inline: 1.35rem;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-sm { min-block-size: 40px; padding-inline: 1.05rem; font-size: 0.86rem; }
+    .btn-primary { background: var(--ink); color: #ffffff; }
+    .btn-primary:hover { background: var(--brand-hover); transform: translateY(-1px); }
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-accent:hover { background: #0f3a34; transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--surface-tint); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-block-end: 1rem;
+    }
+
+    h1, h2, h3 { margin: 0; color: var(--ink); }
+    h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.15rem, 1.45rem + 2.8vw, 3.65rem); line-height: 1.09; letter-spacing: -0.025em; }
+    h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.7rem, 1.25rem + 1.5vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; }
+    .lead { font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); color: var(--ink-muted); max-inline-size: 52ch; margin-block: 1.15rem 1.8rem; }
+
+    .hero {
+      padding-block: clamp(2.25rem, 5vw, 4.5rem);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+    @media (min-width: 900px) { .hero { grid-template-columns: 1.05fr 0.95fr; } }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    .showcase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: clip;
+      box-shadow: var(--shadow-md);
+    }
+
+    .showcase-img { aspect-ratio: 4 / 3; background: var(--surface-tint); }
+    .showcase-img img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+    .showcase-body { padding: 1.15rem 1.35rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .showcase-body strong { display: block; font-size: 0.96rem; }
+    .showcase-body span { display: block; font-size: 0.8rem; color: var(--ink-muted); }
+
+    .section { padding-block: clamp(3rem, 5.5vw, 4.75rem); border-block-start: 1px solid var(--border); }
+    .section-tint { background: var(--surface-tint); }
+    .section-head { max-inline-size: 40rem; margin-block-end: 2.25rem; }
+    .section-head p { margin: 0.65rem 0 0; color: var(--ink-muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); gap: 1.25rem; }
+
+    .style-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .style-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-block-end: 0.5rem; }
+    .style-card h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; margin-block-end: 0.45rem; }
+    .style-card p { margin: 0; font-size: 0.9rem; color: var(--ink-muted); }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .price-card.featured { border: 2px solid var(--accent); box-shadow: var(--shadow-md); }
+    .price { font-family: var(--serif); font-size: 2.25rem; font-weight: 600; letter-spacing: -0.02em; margin-block: 0.25rem 0; font-variant-numeric: tabular-nums; }
+    .price-note { font-size: 0.84rem; color: var(--ink-muted); margin: 0; }
+    .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; font-size: 0.92rem; color: var(--ink-muted); flex: 1; }
+    .checklist li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
+
+    .form-shell { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1.5rem, 3.5vw, 2.25rem); max-inline-size: 40rem; box-shadow: var(--shadow-sm); }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; margin-block-end: 1.1rem; }
+    .field label { font-size: 0.88rem; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-block-size: 48px;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.625rem;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      inline-size: 100%;
+    }
+    .field textarea { min-block-size: 5.5rem; resize: vertical; }
+    .form-status { margin-block-start: 1rem; padding: 0.85rem 1rem; border-radius: 0.625rem; background: var(--accent-soft); color: var(--ink); font-size: 0.92rem; }
+    .form-status[hidden] { display: none; }
+
+    .site-footer { border-block-start: 1px solid var(--border); padding-block: 2rem; font-size: 0.86rem; color: var(--ink-muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    /* Scroll progress & motion choreography */
+    .scroll-progress { position: fixed; inset-inline-start: 0; inset-block-start: 0; inline-size: 100%; block-size: 3px; background: linear-gradient(90deg, var(--ink), var(--accent), #3aa392); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; pointer-events: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        @keyframes grow-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        .scroll-progress { animation: grow-progress auto linear; animation-timeline: scroll(root block); }
+      }
+      .js-motion .reveal-item { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+      .js-motion .reveal-item.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .btn { position: relative; overflow: clip; }
+    .btn:active { transform: scale(0.96) !important; }
+    .btn-primary::before, .btn-accent::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: -80%; inline-size: 55%; background: linear-gradient(110deg, transparent, rgba(255,255,255,0.28), transparent); transform: skewX(-22deg); pointer-events: none; }
+    .btn-primary:hover::before, .btn-accent:hover::before { transform: translateX(360%) skewX(-22deg); transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .style-card, .price-card, .showcase-card { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease; }
+    .style-card:hover, .price-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .showcase-card:hover { transform: translateY(-5px) rotate(-0.4deg); }
+    .showcase-img { overflow: clip; }
+    .showcase-img img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .showcase-card:hover .showcase-img img { transform: scale(1.05); }
+    .site-header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
+    .site-header.is-scrolled { background: rgba(255, 255, 255, 0.96); box-shadow: 0 8px 24px rgb(20 23 26 / 0.08); }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">CW</span>
+        <span>ClinicWeb Studio</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a class="link" href="#approach">Our Approach</a>
+        <a class="link" href="#pricing">Packages</a>
+        <a class="link" href="./demo-smilecare.html">Live Sample</a>
+        <a class="btn btn-sm btn-primary" href="#contact">Get Free Concept</a>
+      </nav>
+      <a class="btn btn-sm btn-primary mobile-cta" href="#contact">Free Concept</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container hero">
+      <div>
+        <div class="eyebrow">Research-First Design · 5 Days</div>
+        <h1>Websites tailored to your exact business, never generic templates.</h1>
+        <p class="lead">
+          Before designing a single pixel, we study what actually converts in your industry—calm editorial booking sites for clinics, visual shoppable feeds for product brands, and high-trust portfolios for services.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./demo-smilecare.html">View Live Clinic Concept</a>
+          <a class="btn btn-secondary" href="#pricing">See Fixed Packages</a>
+        </div>
+      </div>
+
+      <article class="showcase-card">
+        <div class="showcase-img">
+          <img src="./assets/hero.jpg" alt="Preview of Smile Care Dental Clinic boutique redesign concept">
+        </div>
+        <div class="showcase-body">
+          <div>
+            <strong>Smile Care Dental Clinic — Redesign Concept</strong>
+            <span>Bright daylight editorial layout · Mobile-first booking</span>
+          </div>
+          <a class="btn btn-sm btn-accent" href="./demo-smilecare.html">Open →</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="approach" class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <h2>Different industries need different layouts</h2>
+          <p>We research current best-in-class designs in your niche before building—so visitors immediately trust your brand on mobile.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="style-card">
+            <div class="style-tag">Clinics &amp; Wellness</div>
+            <h3>Warm, Calm &amp; Booking-First</h3>
+            <p>Bright daylight palettes, editorial serif headlines, clear treatment tabs, doctor credentials, and sticky Call / WhatsApp bars.</p>
+          </article>
+          <article class="style-card">
+            <div class="style-tag">Product &amp; D2C Brands</div>
+            <h3>Visual Shoppable Feed</h3>
+            <p>Instagram-style full-bleed product grids, quick-view story cards, crisp variant selectors, and zero-friction checkout links.</p>
+          </article>
+          <article class="style-card">
+            <div class="style-tag">Local Services &amp; Studios</div>
+            <h3>Proof-Driven Conversion</h3>
+            <p>Before/after highlights, transparent starting pricing, fast inquiry forms, and clean local SEO structure.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simple, Fixed-Price Packages</h2>
+          <p>50% to kick off, 50% only after you review and love the live preview.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="price-card">
+            <div>
+              <h3>Quick Fix Sprint</h3>
+              <p class="price">₹700</p>
+              <p class="price-note">48-hour turnaround · 48-hour turnaround</p>
+            </div>
+            <ul class="checklist">
+              <li>Remove typos, placeholders &amp; broken mobile sections</li>
+              <li>Fix HTTPS warning &amp; standardize phone/hours</li>
+              <li>Add sticky mobile Call / WhatsApp booking bar</li>
+            </ul>
+            <a class="btn btn-secondary pay-btn" data-plan="starter" href="#contact">Start Quick Fix</a>
+          </article>
+
+          <article class="price-card featured">
+            <div>
+              <div class="eyebrow" style="margin-block-end:0.6rem;">Most Popular</div>
+              <h3>Custom Studio Redesign</h3>
+              <p class="price">₹1,300</p>
+              <p class="price-note">5-day turnaround · 5-day turnaround</p>
+            </div>
+            <ul class="checklist">
+              <li>Industry-researched custom design + editorial imagery</li>
+              <li>Mobile-first header, interactive filters &amp; booking flow</li>
+              <li>Local SEO metadata, speed polish &amp; 2 revision rounds</li>
+              <li>Clean HTTPS deployment &amp; 14 days of launch support</li>
+            </ul>
+            <a class="btn btn-accent pay-btn" data-plan="redesign" href="#contact">Start Redesign</a>
+          </article>
+
+          <article class="price-card">
+            <div>
+              <h3>Multi-Page / Growth Pack</h3>
+              <p class="price">₹5,000</p>
+              <p class="price-note">7-day turnaround · 7-day turnaround</p>
+            </div>
+            <ul class="checklist">
+              <li>Everything in Custom Studio Redesign</li>
+              <li>Separate pages per branch, product collection, or service</li>
+              <li>Pricing tables, FAQ &amp; Google Business copy checklist</li>
+              <li>30 days of priority edits &amp; handoff</li>
+            </ul>
+            <a class="btn btn-secondary pay-btn" data-plan="growth" href="#contact">Book Growth Pack</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <h2>Request a free homepage concept</h2>
+          <p>Share your business link and we'll research your niche and reply with 3 concrete design improvements.</p>
+        </div>
+
+        <form id="leadForm" class="form-shell" method="POST" action="#" novalidate>
+          <div class="field">
+            <label for="bizName">Business name <span aria-hidden="true">*</span></label>
+            <input id="bizName" name="biz_name" type="text" required autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="bizType">Business type</label>
+            <select id="bizType" name="biz_type">
+              <option>Dental / Healthcare Clinic</option>
+              <option>Product / D2C Brand (Visual Feed Style)</option>
+              <option>Local Service / Studio / Agency</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bizPhone">Phone or WhatsApp <span aria-hidden="true">*</span></label>
+            <input id="bizPhone" name="phone" type="tel" required autocomplete="tel" inputmode="tel">
+          </div>
+          <div class="field">
+            <label for="bizUrl">Current website or Instagram URL</label>
+            <input id="bizUrl" name="url" type="url" placeholder="https://...">
+          </div>
+          <div class="field">
+            <label for="pkg">Package interest</label>
+            <select id="pkg" name="package">
+              <option value="audit">Free concept / 3-point audit first</option>
+              <option value="starter">Quick Fix Sprint (₹700)</option>
+              <option value="redesign">Custom Studio Redesign (₹1,300)</option>
+              <option value="growth">Multi-Page / Growth Pack (₹5,000)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit">Send Request</button>
+          <div id="formStatus" class="form-status" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 ClinicWeb Studio · Replace with your studio name &amp; contact info</span>
+      <a href="./demo-smilecare.html" style="color:var(--accent);font-weight:600;">View Smile Care Demo →</a>
+    </div>
+  </footer>
+
+  <script>
+    const PAYMENT_LINKS = { starter: "", redesign: "", growth: "" };
+    const OWNER_WHATSAPP = "";
+
+    document.querySelectorAll(".pay-btn").forEach((btn) => {
+      const plan = btn.dataset.plan;
+      if (PAYMENT_LINKS[plan]) {
+        btn.href = PAYMENT_LINKS[plan];
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+      } else {
+        btn.addEventListener("click", () => {
+          document.getElementById("pkg").value = plan;
+        });
+      }
+    });
+
+    const form = document.getElementById("leadForm");
+    const statusBox = document.getElementById("formStatus");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        const inv = form.querySelector(":invalid");
+        if (inv) inv.focus();
+        return;
+      }
+      const d = new FormData(form);
+      const biz = String(d.get("biz_name") || "").trim();
+      statusBox.hidden = false;
+      if (OWNER_WHATSAPP) {
+        const msg = encodeURIComponent(`Hi, I'm interested in a website for ${biz} (${d.get("biz_type")}). URL: ${d.get("url") || "none"}. Phone: ${d.get("phone")}`);
+        statusBox.textContent = "Ready to send: ";
+        const a = document.createElement("a");
+        a.href = `https://wa.me/${OWNER_WHATSAPP}?text=${msg}`;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = "Open WhatsApp →";
+        statusBox.appendChild(a);
+      } else {
+        statusBox.textContent = `Thanks! Request captured for ${biz}. (Add OWNER_WHATSAPP or payment links in index.html when going live.)`;
+      }
+      form.reset();
+    });
+
+    // Motion & scroll reveal choreography
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReduced) document.documentElement.classList.add("js-motion");
+    if (!CSS.supports("animation-timeline", "scroll()") && !prefersReduced) {
+      const bar = document.getElementById("scrollProgress");
+      window.addEventListener("scroll", () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      }, { passive: true });
+    }
+    const hdr = document.querySelector(".site-header");
+    window.addEventListener("scroll", () => hdr.classList.toggle("is-scrolled", window.scrollY > 24), { passive: true });
+    const items = document.querySelectorAll(".style-card, .price-card, .showcase-card, .section-head, .form-shell");
+    items.forEach((el, idx) => { el.classList.add("reveal-item"); el.style.transitionDelay = `${(idx % 3) * 70}ms`; });
+    if (!prefersReduced && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      items.forEach((el) => io.observe(el));
+    } else {
+      items.forEach((el) => el.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
